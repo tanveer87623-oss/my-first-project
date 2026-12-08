@@ -1,45 +1,428 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MiniBiz - Build Your Business Online</title>
+
+    <meta name="description" content="Build, grow and manage your business online with MiniBiz.">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: #101827;
+            font-family: Arial, sans-serif;
+            background: #080b18;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #20243a;
+            position: sticky;
+            top: 0;
+            background: rgba(8, 11, 24, 0.95);
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .logo span {
             color: white;
-            font-family: Arial;
+        }
+
+        nav a {
+            color: #c5c8d8;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            min-height: 590px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            padding: 50px 15px;
+            padding: 80px 20px;
+            background:
+                radial-gradient(ellipse at top, #252052 0%, #080b18 65%);
         }
 
-        h1 {
-            color: #00d4ff;
+        .hero-content {
+            max-width: 780px;
         }
 
-        p {
-            font-size: 18px;
+        .tag {
+            display: inline-block;
+            border: 1px solid #6552a9;
+            color: #c4b5fd;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
         }
 
-        button {
-            background: #00d4ff;
-            color: #101827;
-            padding: 14px 25px;
-            border: none;
-            border-radius: 10px;
+        .hero h1 {
+            font-size: clamp(38px, 8vw, 66px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .gradient {
+            background: linear-gradient(90deg, #a78bfa, #38bdf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #a5a9bd;
             font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 27px;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #7655ed, #4387f5);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #7655ed55;
+        }
+
+        .secondary {
+            background: transparent;
+            border: 1px solid #555b79;
+            margin-left: 10px;
+        }
+
+        section {
+            padding: 75px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .section-text {
+            color: #9ca3b8;
+            margin-bottom: 40px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: #11172a;
+            border: 1px solid #252d48;
+            border-radius: 16px;
+            padding: 30px 22px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #8267e8;
+        }
+
+        .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #9ca3b8;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #0d1222;
+        }
+
+        .about-box {
+            max-width: 750px;
+            margin: auto;
+            padding: 35px;
+            border: 1px solid #292f4b;
+            border-radius: 18px;
+            background: #11172a;
+        }
+
+        .about-box p {
+            color: #a5a9bd;
+            margin-top: 15px;
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            padding: 40px 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #191638, #101a34);
+            border: 1px solid #38345f;
+        }
+
+        .contact-box p {
+            color: #b3b5c8;
+            margin: 15px 0 25px;
+        }
+
+        footer {
+            padding: 25px 15px;
+            text-align: center;
+            color: #81869d;
+            border-top: 1px solid #252a40;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            header {
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 520px;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            .secondary {
+                margin: 12px 0 0;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <h1>Welcome to My Website!</h1>
+    <header>
+        <div class="logo">Mini<span>Biz.</span></div>
 
-    <p>My name is Tanveer.</p>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <p>I am learning coding.</p>
+    <main>
 
-    <button>Let's Start</button>
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <div class="tag">
+                    ✦ YOUR BUSINESS, YOUR FUTURE
+                </div>
+
+                <h1>
+                    Build Your Business
+                    <span class="gradient">Online.</span>
+                </h1>
+
+                <p>
+                    Take your business to the next level.
+                    Create your online presence, showcase your
+                    products and grow with MiniBiz.
+                </p>
+
+                <a href="#features" class="btn">
+                    Explore Features →
+                </a>
+
+                <a href="#about" class="btn secondary">
+                    Learn More
+                </a>
+
+            </div>
+        </section>
+
+        <section id="features">
+
+            <h2 class="section-title">
+                Everything Your Business Needs
+            </h2>
+
+            <p class="section-text">
+                Powerful tools designed to help your business grow.
+            </p>
+
+            <div class="features">
+
+                <div class="card">
+                    <div class="icon">🌐</div>
+                    <h3>Business Website</h3>
+                    <p>
+                        Create a professional online presence
+                        for your business.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🛍️</div>
+                    <h3>Product Catalogue</h3>
+                    <p>
+                        Showcase your products and let
+                        customers explore your collection.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">📱</div>
+                    <h3>Mobile Friendly</h3>
+                    <p>
+                        Give your visitors a smooth experience
+                        on phones, tablets and computers.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">📊</div>
+                    <h3>Business Dashboard</h3>
+                    <p>
+                        Manage your business information
+                        from one convenient place.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">💬</div>
+                    <h3>Customer Contact</h3>
+                    <p>
+                        Make it easier for customers to
+                        connect with your business.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🚀</div>
+                    <h3>Business Growth</h3>
+                    <p>
+                        Build your brand and expand your
+                        online business presence.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="about" id="about">
+
+            <div class="about-box">
+
+                <h2 class="section-title">
+                    About <span class="gradient">MiniBiz</span>
+                </h2>
+
+                <p>
+                    MiniBiz is a project built with a simple
+                    mission: making online business tools
+                    easier and more accessible.
+                </p>
+
+                <p>
+                    We believe every business deserves
+                    a professional digital presence.
+                </p>
+
+            </div>
+        </section>
+
+        <section id="contact">
+
+            <div class="contact-box">
+
+                <h2 class="section-title">
+                    Ready to Grow?
+                </h2>
+
+                <p>
+                    Your business journey starts here.
+                    Explore what MiniBiz can become.
+                </p>
+
+                <a href="#home" class="btn">
+                    Back to Top ↑
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 MiniBiz. All Rights Reserved.
+        <br>
+        Build. Grow. Succeed.
+    </footer>
 
 </body>
 </html>
